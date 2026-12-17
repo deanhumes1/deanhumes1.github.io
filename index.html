@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dean Humes Guzmán — Interior Design & BIM Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an interior designer and Revit BIM specialist. Visitors scroll through interior design renders, structural BIM models and drawing sets, and a section of Dynamo and Python automation scripts for Revit. Deep green and warm cream pages with large serif headings, photo galleries and an enlargeable image viewer. Also known as a design portfolio, architecture portfolio or resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400&family=Lato:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident studio portfolio — the owner's own print portfolio, now as a site.
+   IDEA: a bound drawing set / presentation board: alternating deep-green and paper sheets.
+   PICTURE: the renders and drawings themselves, large, edge to edge in each sheet.
+   COLOUR and TYPE: forest green #1d3328, paper #f5f1ea, brass #a8844f; Spectral + Lato + Plex Mono labels (from the PDF).
+   LAYOUT: full-width bands, 1240px content, text column left, imagery right, stacks under 760px. */
+:root{color-scheme:light;--g:#1d3328;--g2:#24402f;--p:#f5f1ea;--p2:#fbf9f5;--ink:#1e2420;--mut:#5d625c;--br:#a8844f;--lt:#efe9dd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--p);color:var(--ink);font:17px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.dark{background:radial-gradient(120% 90% at 70% 30%,#2b4a39 0,var(--g) 55%,#16271e 100%);color:#f3efe6}
+.lab{font:500 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--br)}
+.dark .lab{color:#cfb98d}
+.cap{position:absolute;left:12px;bottom:12px;background:rgba(20,26,22,.78);color:#f3efe6;font:500 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px}
+.ph{position:relative;overflow:hidden;background:#d9d3c7;cursor:zoom-in}
+.ph img{transition:transform .6s ease}.ph:hover img{transform:scale(1.025)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mut);max-width:62ch}.dark .lead{color:#cfd6cf}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(22,39,30,.94);backdrop-filter:blur(8px);color:#f3efe6;padding:14px max(5vw,18px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav b{font:500 13px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+nav ul{display:flex;gap:clamp(12px,2.4vw,30px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:#c9cfc8;text-decoration:none;font:12px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:8px 0;display:inline-block}
+nav a:hover,nav a:focus-visible{color:#fff}
+.hero{min-height:min(88vh,860px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(52px,8.4vw,118px);line-height:.98;margin:18px 0 26px}
+.hero h1 i{font-style:italic}
+.hero .ph{aspect-ratio:4/3.3;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.hero .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:34px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.hero .ph{aspect-ratio:16/11}}
+</style>
+<nav><div class="wrap"><b>Dean Humes Guzmán</b><ul>
+<li><a href="#work">Work</a></li><li><a href="#practice">BIM practice</a></li><li><a href="#automation">Automation</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<header class="band dark"><div class="wrap hero">
+<div>
+<div class="lab">Interior design · Revit BIM · Dynamo automation</div>
+<h1>Interiors,<br>drawn to<br><i>be built.</i></h1>
+<p class="lead">A portfolio of interior design, photorealistic visualization, construction-grade Revit modeling and Dynamo automation — where concept and buildability meet.</p>
+<div class="base"><span class="lab">Based in Kansas City, MO</span><span class="lab">Portfolio — 2026</span></div>
+</div>
+<figure class="ph" style="margin:0"><img src="img/hotel-restaurant.jpg" alt="Open-air boutique hotel restaurant with timber ceiling and patterned tile floor"><span class="cap">Boutique hotel — open-air restaurant</span></figure>
+</div></header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(28px,5vw,80px)}
+.about .ph{aspect-ratio:1;cursor:default}.about .ph:hover img{transform:none}
+.about h2{font-size:clamp(34px,4.4vw,54px);margin:12px 0 28px}
+.stats{display:flex;gap:36px;margin-top:22px;flex-wrap:wrap}
+.stats b{display:block;font:500 34px Spectral,serif;color:var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:0;list-style:none}
+.chips li{border:1px solid currentColor;border-radius:99px;padding:6px 13px;font:12px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.chips .new{background:var(--g);color:#f3efe6;border-color:var(--g)}
+hr.rule{border:0;border-top:1px solid #cfc4ad;margin:0 0 26px}
+@media(max-width:760px){.about{grid-template-columns:1fr}.about .ph{max-width:320px}}
+</style>
+<section id="about" class="band"><div class="wrap about">
+<div>
+<div class="ph"><img src="img/portrait.jpg" alt="Portrait of Dean Humes Guzmán"></div>
+<div class="stats"><div><b>8 yrs</b><span class="lab">BIM &amp; drafting</span></div><div><b>Autodesk</b><span class="lab">Certified — Revit</span></div></div>
+</div>
+<div>
+<div class="lab">About</div>
+<h2>Where concept meets construction documentation.</h2>
+<hr class="rule">
+<p>I'm an interior designer and Revit BIM specialist who moves fluidly between mood boards and construction documents. My work spans hospitality, commercial, and residential interiors — boutique hotel lobbies, exhibition environments, spa-grade bathrooms, and full-home renovations — carried from concept sketch through photorealistic render to a drawing set a contractor can actually build from.</p>
+<p>That last part is what sets my work apart. Alongside my interior design practice, I currently work as a structural BIM drafter on civil infrastructure and residential wood-frame projects, producing construction documentation held to a hard engineering standard. I also write Dynamo and Python scripts that automate repetitive Revit work, so models and sheets stay consistent from project to project.</p>
+<div class="lab" style="margin-top:30px">Core capabilities</div>
+<ul class="chips"><li>Revit modeling</li><li>D5 Render</li><li>Space planning</li><li>Photorealistic rendering</li><li>FF&amp;E &amp; moodboards</li><li>Construction documentation</li><li>AutoCAD drafting</li><li class="new">Dynamo &amp; Python for Revit</li></ul>
+</div>
+</div></section>
+
+<style>
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,54px)}
+.sec-h h2{font-size:clamp(40px,5.4vw,68px);margin-top:10px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(22px,4vw,56px);padding:clamp(34px,5vw,64px) 0;border-top:1px solid #d6ccb8}
+.dark .proj{border-color:rgba(255,255,255,.14)}
+.proj h3{font-size:clamp(30px,3.4vw,44px);margin:10px 0 16px}
+.proj p{color:var(--mut);margin:0 0 12px}.dark .proj p{color:#cfd6cf}
+.g{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g .wide{grid-column:1/-1}
+.r169{aspect-ratio:16/9}.r43{aspect-ratio:4/3}.r1{aspect-ratio:1}.r32{aspect-ratio:3/2}
+.note{font-size:14px!important;border-left:2px solid var(--br);padding-left:12px}
+@media(max-width:760px){.proj{grid-template-columns:1fr}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g3 .ph:first-child{grid-column:1/-1}}
+@media(max-width:420px){.g2{grid-template-columns:1fr}}
+</style>
+<section id="work" class="band"><div class="wrap">
+<div class="sec-h"><div><div class="lab">Selected work</div><h2>Interior design &amp; visualization</h2></div></div>
+
+<article class="proj"><div><div class="lab">Hospitality interior</div><h3>Boutique Hotel</h3><p>A full-service boutique hotel concept — open-air restaurant, arrival lobby, and pool terrace — designed and modeled in Revit from schematic layout through photorealistic client presentation.</p></div>
+<div class="g g2"><div class="ph r169 wide"><img src="img/hotel-restaurant.jpg" alt="Open-air restaurant"><span class="cap">Open-air restaurant</span></div><div class="ph r169"><img src="img/hotel-lobby.jpg" alt="Arrival lobby"><span class="cap">Arrival lobby</span></div><div class="ph r169"><img src="img/hotel-pool.jpg" alt="Pool terrace"><span class="cap">Pool terrace</span></div></div></article>
+
+<article class="proj"><div><div class="lab">Commercial display design</div><h3>Automotive Exhibition Stand</h3><p>Modular exhibition stand designed for an automotive brand activation — reception desk, vehicle staging, and branded signage wall, built for repeatable trade-show deployment.</p></div>
+<div class="g g2" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)"><div class="ph r43"><img src="img/expo-stand.jpg" alt="Exhibition stand showroom floor"><span class="cap">Showroom floor — full stand</span></div><div class="ph r43" style="align-self:start"><img src="img/expo-counter.jpg" alt="Reception counter"><span class="cap">Reception counter</span></div></div></article>
+
+<article class="proj"><div><div class="lab">Design-to-render process</div><h3>From Revit model to photoreal</h3><p>Every render starts as a coordinated 3D model — fixtures, tile coursing, and lighting placed to real dimensions — then finished into a photorealistic scene clients can approve with confidence.</p><p>Detail accuracy carries through at close range — mirror placement, sconce spacing, and fixture finish match the working model exactly.</p></div>
+<div class="g g3" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div class="ph" style="aspect-ratio:1.42;grid-row:span 2"><img src="img/bath-render.jpg" alt="Powder bath finished render"><span class="cap">02 — Finished render</span></div><div class="ph" style="aspect-ratio:1"><img src="img/bath-model.jpg" alt="Powder bath Revit model" style="object-fit:contain;background:#fff"><span class="cap">01 — Model</span></div><div class="ph" style="aspect-ratio:1"><img src="img/bath-detail.jpg" alt="Mirror and sconce detail"><span class="cap">Detail</span></div></div></article>
+
+<article class="proj"><div><div class="lab">Material studies — bath &amp; spa</div><h3>Two finish directions</h3><p>One spa bathroom, two palettes: emerald subway tile with walnut millwork, and warm oak brick tile with matte black fixtures.</p></div>
+<div class="g g2"><div class="ph r1"><img src="img/spa-emerald.jpg" alt="Emerald tile bathroom"><span class="cap">Emerald subway · walnut</span></div><div class="ph r1"><img src="img/spa-oak.jpg" alt="Oak brick tile bathroom"><span class="cap">Warm oak brick · matte black</span></div></div></article>
+
+<article class="proj"><div><div class="lab">Residential interior — freelance commission</div><h3>Great Room &amp; Entertainment Bar</h3><p>A great room with fireplace and media wall, a long wet bar, and open sightlines to the outdoor living areas.</p></div>
+<div class="g g2" style="grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)"><div class="ph" style="grid-row:span 2;aspect-ratio:1.6"><img src="img/greatroom.jpg" alt="Great room"><span class="cap">Fireplace &amp; media wall</span></div><div class="ph"><img src="img/greatroom-bar.jpg" alt="Wet bar"><span class="cap">Wet bar</span></div><div class="ph"><img src="img/greatroom-view.jpg" alt="Indoor outdoor sightline"><span class="cap">Indoor / outdoor</span></div></div></article>
+
+<article class="proj"><div><div class="lab">Outdoor living — before → after</div><h3>Design Proposal</h3><p>A neglected side yard reimagined as a full outdoor living room: cedar pergola, built-in grill and wood storage, and a dining pergola wrapped in landscaping — designed in Revit and proposed to the client as a phased build.</p></div>
+<div class="g g2" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr)"><div class="ph r43"><img src="img/outdoor-before.jpg" alt="Existing yard before"><span class="cap">Before</span></div><div class="ph" style="aspect-ratio:1.78"><img src="img/outdoor-after.jpg" alt="Covered pergola and outdoor kitchen"><span class="cap">After — pergola &amp; kitchen</span></div><div class="ph r169 wide"><img src="img/outdoor-dining.jpg" alt="Dining pergola"><span class="cap">Dining pergola</span></div></div></article>
+
+<article class="proj"><div><div class="lab">Concept interiors</div><h3>Coastal Residence — Terrace Suite</h3><p>A private terrace suite with lounge seating and a sea-view sitting area, framed by full-height glazing and warm timber.</p></div>
+<div class="g g2"><div class="ph r43"><img src="img/coastal-1.jpg" alt="Private terrace lounge"><span class="cap">Lounge seating</span></div><div class="ph r43"><img src="img/coastal-2.jpg" alt="Sea view sitting area"><span class="cap">Sea-view sitting area</span></div></div></article>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+<div class="sec-h"><div><div class="lab">Real-time visualization</div><h2>D5 Render</h2></div><p class="lead" style="max-width:52ch;margin:0">Interior and exterior scenes lit and finished in D5 Render — material response, accent lighting, and vegetation tuned so clients can judge a space before it is built.</p></div>
+<div class="g g2" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)"><div class="ph r32"><img src="img/d5-living.jpg" alt="Living room evening scene"><span class="cap">Living room — evening</span></div><div class="ph r32" style="aspect-ratio:auto"><img src="img/d5-facade.jpg" alt="Residential facade"><span class="cap">Residential facade</span></div></div>
+<div class="proj" style="margin-top:40px"><div><div class="lab">Lighting mood study</div><h3>One scene, three atmospheres</h3><p class="note">The left frame is the D5 render. The two variations were generated from it with an AI image tool to explore lighting direction early with a client, and are shown as concept studies, not final D5 output.</p></div>
+<div class="g g3"><div class="ph r32"><img src="img/d5-living.jpg" alt="Original D5 render"><span class="cap">D5 — original</span></div><div class="ph r32"><img src="img/d5-warm.jpg" alt="AI-assisted warm variation"><span class="cap">AI-assisted — warm</span></div><div class="ph r32"><img src="img/d5-blue.jpg" alt="AI-assisted blue hour variation"><span class="cap">AI-assisted — blue hour</span></div></div></div>
+<div class="proj"><div><div class="lab">Specification &amp; client presentation</div><h3>Materials &amp; Moodboards</h3><p>Every project starts with a finish palette and a curated product board — built and shared through specification software (Designfiles, Studio Designer, Mydoma) so clients and contractors work from the same source of truth.</p></div>
+<div class="ph" style="aspect-ratio:1.33;background:#fff"><img src="img/moodboard.jpg" alt="Bathroom moodboard" style="object-fit:contain"></div></div>
+</div></section>
+
+<section id="practice" class="band"><div class="wrap">
+<div class="sec-h"><div><div class="lab">Structural BIM &amp; civil infrastructure</div><h2>Where the precision comes from</h2></div><p class="lead" style="max-width:52ch;margin:0">Multi-story concrete buildings, water treatment facilities, and in-line storage structures — modeled in Revit to a hard engineering standard.</p></div>
+<div class="g g2"><div class="ph wide" style="aspect-ratio:2.15;background:#fff"><img src="img/bim-wtp.jpg" alt="Water treatment facility structural model" style="object-fit:contain"><span class="cap">Water treatment facility</span></div><div class="ph r43" style="background:#fff"><img src="img/bim-residential.jpg" alt="Multi-story residential Revit model" style="object-fit:contain"><span class="cap">Multi-story residential</span></div><div class="ph r43" style="background:#fff"><img src="img/bim-pumping.jpg" alt="Pumping station structural and MEP" style="object-fit:contain"><span class="cap">Pumping station — structural &amp; MEP</span></div></div>
+
+<article class="proj" style="margin-top:50px"><div><div class="lab">Structural BIM — light wood frame</div><h3>Wood Framing &amp; Foundation</h3><p>A complete residential structural package modeled in Revit — from reinforced concrete footings and thickened slab to full roof truss framing. Every member is modeled, coordinated, and documented for construction.</p><p>Footing schedule (F1–F3), slab-on-grade notes, and a nine-type roof truss schedule complete the set.</p><ul class="chips"><li>Foundation design</li><li>Footing schedule</li><li>Roof trusses</li><li>Detail sections</li></ul></div>
+<div class="g g2"><div class="ph wide" style="aspect-ratio:1.87;background:#fff"><img src="img/wood-frame.jpg" alt="Wood frame structural model" style="object-fit:contain"><span class="cap">Foundation, wall &amp; truss framing</span></div><div class="ph" style="aspect-ratio:1.25;background:#fff"><img src="img/wood-foundation-plan.jpg" alt="Foundation plan" style="object-fit:contain"><span class="cap">Foundation plan</span></div><div class="ph" style="aspect-ratio:1.25;background:#fff"><img src="img/wood-roof-plan.jpg" alt="Roof framing plan" style="object-fit:contain"><span class="cap">Roof framing plan</span></div><div class="ph wide" style="aspect-ratio:1.48;background:#fff"><img src="img/wood-details.jpg" alt="Foundation details" style="object-fit:contain"><span class="cap">Sections · thickened slab · corner</span></div></div></article>
+
+<article class="proj"><div><div class="lab">Civil infrastructure · structural BIM</div><h3>OK Creek In-Line Storage</h3><p>An additional in-line storage facility for Kansas City's sewer system: a new in-line gate structure and a parallel bypass culvert with an overflow weir, tied into an existing twin-cell concrete culvert. Modeled in Revit and documented as a full structural drawing set — demolition, plans, nine building sections, and reinforcement details.</p>
+<style>.facts{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}.facts td{border-top:1px solid #d6ccb8;padding:9px 0;vertical-align:top}.facts td:first-child{width:38%}</style>
+<table class="facts"><tr><td class="lab">Role</td><td>Structural BIM drafter — Revit model &amp; sheets</td></tr><tr><td class="lab">Deliverables</td><td>13-sheet structural set · 3D model</td></tr><tr><td class="lab">Status</td><td>Preliminary design · 2026</td></tr></table></div>
+<div class="g g2"><div class="ph wide" style="aspect-ratio:1.38;background:#fff"><img src="img/okcreek-model.jpg" alt="Structural 3D model" style="object-fit:contain"><span class="cap">Structural 3D — Revit</span></div><div class="ph r169" style="background:#fff"><img src="img/okcreek-plan.jpg" alt="Foundation plan" style="object-fit:contain"></div><div class="ph r169" style="background:#fff"><img src="img/okcreek-section.jpg" alt="Section 1 — in-line gate structure and bypass" style="object-fit:contain"></div></div></article>
+
+
+</div></section>
+
+<style>
+.auto-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,56px);align-items:start}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);padding:clamp(22px,3vw,36px)}
+.card h3{font-size:clamp(28px,3vw,38px);margin:10px 0 14px}
+.card ol{padding-left:20px;color:#d6dcd5;margin:10px 0 18px}.card li{margin:4px 0}
+.dark .chips li{color:#e4dccb}
+.code{background:#101a14;border:1px solid rgba(255,255,255,.12);margin-top:18px}
+.code .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.1)}
+.code pre{margin:0;padding:16px;max-height:420px;overflow:auto;font:13px/1.55 "IBM Plex Mono",monospace;color:#dfe6dd}
+button.copy{background:transparent;color:#e4dccb;border:1px solid rgba(255,255,255,.3);font:12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;min-height:40px;cursor:pointer}
+button.copy:hover,button.copy:focus-visible{background:rgba(255,255,255,.08);outline:2px solid #cfb98d;outline-offset:2px}
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;color:#d6dcd5}
+.steps b{font:500 26px Spectral,serif;color:#cfb98d}
+.soon{border:1px dashed rgba(255,255,255,.25);padding:18px 20px;margin-top:16px;color:#c9cfc8;font-size:15px}
+@media(max-width:860px){.auto-grid{grid-template-columns:1fr}}
+</style>
+<section id="automation" class="band dark"><div class="wrap">
+<div class="sec-h"><div><div class="lab">Dynamo &amp; Python for Revit</div><h2>Automation</h2></div></div>
+<div class="auto-grid">
+<div>
+<p class="lead">The same discipline that keeps a drawing set coordinated goes into the tools behind it. I write Dynamo graphs and Python scripts that take repetitive Revit setup off the table — shared parameters, title blocks, template standards — so every project starts from the same clean base.</p>
+<ul class="steps">
+<li><b>1</b><span><strong style="color:#fff">Find the repeat.</strong> A manual task the team does on every project, where one slip leaves a blank label or a broken schedule.</span></li>
+<li><b>2</b><span><strong style="color:#fff">Script it safely.</strong> Inputs instead of hard-coded values, checks that skip work already done, and never overwriting existing data.</span></li>
+<li><b>3</b><span><strong style="color:#fff">Document it.</strong> Every script ships with a README: the problem, requirements, inputs, outputs and limitations.</span></li>
+</ul>
+<ul class="chips" style="margin-top:26px"><li>Dynamo</li><li>Python</li><li>Revit API</li><li>Shared parameters</li><li>Template standards</li></ul>
+</div>
+<div>
+<article class="card">
+<div class="lab">Script 01 · Shared parameters · Title blocks</div>
+<h3>Add Title Block Shared Parameter</h3>
+<p style="color:#d6dcd5;margin:0">Adding a field to a title block takes a chain of manual steps — and if the family and the project don't use the exact same shared parameter, the label on every sheet stays blank. This script does the whole chain in one run.</p>
+<ol>
+<li>Uses Revit's shared parameter file, or creates one if none is set.</li>
+<li>Reuses the parameter if it already exists, or creates it as text.</li>
+<li>In the title block family: adds it as an instance parameter, ready for a label.</li>
+<li>In the project: binds it to Project Information and fills a default value only if empty.</li>
+</ol>
+<ul class="chips"><li>Revit 2022+</li><li>Python node</li><li>Safe to re-run</li></ul>
+<div class="code"><div class="bar"><span class="lab">add-title-block-shared-parameter.py</span><button class="copy" id="cp">Copy code</button></div>
+<pre id="src">&quot;&quot;&quot;
+Add Title Block Shared Parameter
+================================
+Creates a text shared parameter (if it does not exist yet) and adds it where
+it is needed, depending on which document is open:
+
+  * Title block FAMILY  -&gt; adds it as an instance parameter in the family,
+                           ready to be used in a Label.
+  * PROJECT             -&gt; binds it to Project Information and fills in a
+                           default value (only if the value is empty).
+
+Run it once in the title block family and once in the project.
+
+Inputs (all optional - defaults are used if a port is not connected):
+  IN[0]  str  Parameter name                  default: &quot;Model Disciplines&quot;
+  IN[1]  str  Default value (project only)    default: &quot;STRUCT, ARCH, MECH, ELEC, HVAC, PLUMB&quot;
+  IN[2]  str  Shared parameter group name     default: &quot;Title Block&quot;
+
+Output:
+  OUT    list[str]  Log of every action taken and the next manual step.
+
+Requirements: Revit 2022 or later (uses SpecTypeId / GroupTypeId).
+Author: &lt;Your Name&gt;, BIM Specialist - Autodesk Certified User: Revit
+&quot;&quot;&quot;
+
+import clr
+import os
+
+clr.AddReference(&quot;RevitAPI&quot;)
+from Autodesk.Revit.DB import *
+
+clr.AddReference(&quot;RevitServices&quot;)
+from RevitServices.Persistence import DocumentManager
+from RevitServices.Transactions import TransactionManager
+
+
+# ---------------------------------------------------------------- inputs ----
+def get_input(index, default):
+    &quot;&quot;&quot;Return IN[index] if the port exists and has a value, else the default.&quot;&quot;&quot;
+    try:
+        value = IN[index]
+        return value if value else default
+    except (IndexError, NameError):
+        return default
+
+
+PARAM_NAME = get_input(0, &quot;Model Disciplines&quot;)
+DEFAULT_VALUE = get_input(1, &quot;STRUCT, ARCH, MECH, ELEC, HVAC, PLUMB&quot;)
+GROUP_NAME = get_input(2, &quot;Title Block&quot;)
+FALLBACK_SP_FILE = os.path.join(
+    os.path.expanduser(&quot;~&quot;), &quot;Documents&quot;, &quot;Shared_Parameters.txt&quot;
+)
+
+doc = DocumentManager.Instance.CurrentDBDocument
+app = doc.Application
+log = []
+
+
+# ------------------------------------- shared parameter file + definition ----
+# Use the shared parameter file already set in Revit. If none is set (or it
+# was moved), create an empty one in Documents and point Revit to it.
+# Note: this changes Revit&#x27;s shared parameter file setting for this user.
+sp_path = app.SharedParametersFilename
+if not sp_path or not os.path.exists(sp_path):
+    sp_path = FALLBACK_SP_FILE
+    if not os.path.exists(sp_path):
+        open(sp_path, &quot;w&quot;).close()
+    app.SharedParametersFilename = sp_path
+
+sp_file = app.OpenSharedParameterFile()
+
+# Reuse the definition if it already exists in any group of the file,
+# so the same GUID is used everywhere (family, project, schedules, tags).
+definition = None
+for group in sp_file.Groups:
+    found = group.Definitions.get_Item(PARAM_NAME)
+    if found is not None:
+        definition = found
+        break
+
+if definition is None:
+    group = sp_file.Groups.get_Item(GROUP_NAME)
+    if group is None:
+        group = sp_file.Groups.Create(GROUP_NAME)
+    options = ExternalDefinitionCreationOptions(PARAM_NAME, SpecTypeId.String.Text)
+    definition = group.Definitions.Create(options)
+    log.append(&quot;Shared parameter created in file: &quot; + PARAM_NAME)
+
+log.append(&quot;Shared parameter file: &quot; + sp_path)
+
+
+# ------------------------------------------------------- apply to document ----
+TransactionManager.Instance.EnsureInTransaction(doc)
+
+if doc.IsFamilyDocument:
+    # FAMILY: add the parameter to the title block family (instance).
+    fam_mgr = doc.FamilyManager
+    fam_param = fam_mgr.get_Parameter(PARAM_NAME)
+    if fam_param is None:
+        try:
+            fam_param = fam_mgr.AddParameter(definition, GroupTypeId.Text, True)
+        except Exception:
+            # Older API signature (BuiltInParameterGroup).
+            fam_param = fam_mgr.AddParameter(
+                definition, BuiltInParameterGroup.PG_TEXT, True
+            )
+        log.append(&quot;Parameter added to family: &quot; + PARAM_NAME)
+    else:
+        log.append(&quot;Family already has the parameter: &quot; + PARAM_NAME)
+    log.append(
+        &quot;Next: Create &gt; Label in the title block, pick &#x27;&quot; + PARAM_NAME
+        + &quot;&#x27;, click OK. Then Load into Project and Close &gt; Overwrite.&quot;
+    )
+
+else:
+    # PROJECT: bind the parameter to Project Information and set a value.
+    proj_info = doc.ProjectInformation
+    param = proj_info.LookupParameter(PARAM_NAME)
+
+    if param is None:
+        categories = app.Create.NewCategorySet()
+        categories.Insert(
+            doc.Settings.Categories.get_Item(BuiltInCategory.OST_ProjectInformation)
+        )
+        binding = app.Create.NewInstanceBinding(categories)
+        try:
+            doc.ParameterBindings.Insert(definition, binding, GroupTypeId.Text)
+        except Exception:
+            # Older API signature.
+            doc.ParameterBindings.Insert(definition, binding)
+        doc.Regenerate()
+        param = proj_info.LookupParameter(PARAM_NAME)
+        log.append(&quot;Added to Project Information: &quot; + PARAM_NAME)
+
+    # Only fill the value if it is empty - never overwrite user data.
+    if param is not None and not (param.AsString() or &quot;&quot;).strip():
+        param.Set(DEFAULT_VALUE)
+        log.append(&quot;Value set: &quot; + DEFAULT_VALUE)
+
+    log.append(
+        &quot;Edit the value in Manage &gt; Project Information, &quot;
+        &quot;or click the label on any sheet.&quot;
+    )
+
+TransactionManager.Instance.TransactionTaskDone()
+
+OUT = log</pre></div>
+</article>
+<div class="soon">More scripts are being documented and will be added here and on GitHub.</div>
+</div>
+</div>
+</div></section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.contact h2{font-size:clamp(56px,9vw,120px);line-height:.95}
+.contact dl{margin:0;text-align:right}.contact dt{margin-top:18px}.contact dd{margin:4px 0 0;font-size:19px}
+.contact a{color:inherit}
+footer{padding:22px max(5vw,18px);border-top:1px solid #d6ccb8;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:700px){.contact{grid-template-columns:1fr}.contact dl{text-align:left}}
+</style>
+<section id="contact" class="band"><div class="wrap contact">
+<div><div class="lab">Let's talk about your project</div><h2 style="margin-top:14px">Get in<br><i>touch.</i></h2></div>
+<dl><dd style="font:400 32px/1.15 Spectral,serif">Dean Norman<br>Humes Guzmán</dd>
+<dt class="lab">Email</dt><dd><a href="mailto:deanhumes1@gmail.com">deanhumes1@gmail.com</a></dd>
+<dt class="lab">Phone</dt><dd>+1 (816) 724-7739</dd>
+<dt class="lab">Location</dt><dd>Kansas City, Missouri</dd></dl>
+</div></section>
+<footer><span class="lab">Dean Humes Guzmán — Interior Design &amp; BIM Portfolio</span><span class="lab">2026</span></footer>
+
+<style>
+#lb{position:fixed;inset:0;z-index:50;background:rgba(10,16,12,.94);display:none;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff}
+#lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:22px;cursor:pointer}
+</style>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button aria-label="Close">×</button></div>
+<script>
+{
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.querySelectorAll('.ph').forEach(p=>{if(p.closest('#about'))return;p.tabIndex=0;const o=()=>{const i=p.querySelector('img');li.src=i.src;li.alt=i.alt;lb.classList.add('on')};p.addEventListener('click',o);p.addEventListener('keydown',e=>{if(e.key==='Enter')o()})});
+const close=()=>lb.classList.remove('on');lb.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const b=document.getElementById('cp');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('src').textContent);b.textContent='Copied'}catch(e){b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy code',1800)});
+}
+</script>
+</body>
+</html>
